@@ -473,6 +473,26 @@ html[data-theme="dark"] .faq .answer a { color: #B7CBDA; }
   .facts { justify-content: space-between; }
 }
 
-/* 界面示意 */
-.mockup-wrap { margin: 42px 0 0; }
-.mockup-wrap .mk-stage { padding-bottom: 8px; }
+
+/* 实机截图 */
+.shots-strip {
+  display: flex; gap: 18px; margin: 34px 0 0;
+  padding: 6px 2px 22px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.shots-strip::-webkit-scrollbar { display: none; }
+.shots-strip { scrollbar-width: none; }
+.shot {
+  flex: 0 0 auto; width: 250px; margin: 0;
+  border-radius: 26px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  scroll-snap-align: center;
+  transition: transform .25s, box-shadow .25s;
+}
+.shot:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg), 0 30px 60px -30px rgba(30,42,53,.5); }
+.shot img { display: block; width: 100%; height: auto; }
+@media (min-width: 1100px) { .shots-strip { justify-content: center; } }
+@media (max-width: 800px) { .shots-strip { justify-content: flex-start; } }
+@media (max-width: 520px) { .shot { width: 72vw; } }
