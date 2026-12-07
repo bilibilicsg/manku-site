@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>漫库 · 内置版 — 打开就是一座漫画库</title>
-<meta name="description" content="漫库内置版：把漫画源装进 App，安装即读。支持翻页与条漫双模式、发现页每日推荐、漫画资讯、本地漫画离线阅读。">
+<title>漫库 Manku · Android 漫画阅读器（内置书源）</title>
+<meta name="description" content="漫库是一款 Android 漫画阅读器，内置漫画源，支持横向翻页与纵向条漫、今日推荐、漫画资讯，以及 zip / cbz 本地漫画离线阅读；书架与阅读历史保存在本机。">
 <meta name="keywords" content="漫库,Manku,漫画 App,漫画阅读器,Android,条漫,翻页,离线漫画">
 <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14181C" media="(prefers-color-scheme: dark)">
@@ -156,8 +156,8 @@
       <article class="feature reveal">
         <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="4.6" width="8.4" height="14.8" rx="1.6"/><rect x="12.4" y="4.6" width="8.4" height="14.8" rx="1.6"/><path d="M14.6 9.2h4M14.6 12h4M14.6 14.8h4"/></svg></div>
         <h3>双模式阅读</h3>
-        <p>翻页与条漫随时切换，长图自动拼接，双击缩放不跑位。</p>
-        <ul><li>横向翻页</li><li>纵向条漫</li><li>双击缩放</li></ul>
+        <p>翻页与条漫随时切换，长图自动拼接，双指缩放不跑位。</p>
+        <ul><li>横向翻页</li><li>纵向条漫</li><li>双指缩放</li></ul>
       </article>
 
       <article class="feature reveal">
@@ -177,8 +177,8 @@
       <article class="feature reveal">
         <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.6h11.5a2 2 0 0 1 2 2v12.8H7a2 2 0 0 1-2-2Z"/><path d="M5 17.4h13.5M9 8.2h6.5M9 11.4h4.5"/></svg></div>
         <h3>本地漫画</h3>
-        <p>把本地图片导入书架，按文件夹整理，离线也能接着看。</p>
-        <ul><li>批量导入</li><li>文件夹整理</li><li>离线阅读</li></ul>
+        <p>导入 zip、cbz 或一组图片，按文件夹整理，离线也能接着看。</p>
+        <ul><li>zip / cbz</li><li>文件夹整理</li><li>离线阅读</li></ul>
       </article>
 
       <article class="feature reveal">
@@ -192,7 +192,7 @@
         <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2c-1.6-1.6-4.4-1.8-6.2-.5v12.6c1.8-1.3 4.6-1.1 6.2.5 1.6-1.6 4.4-1.8 6.2-.5V5.7c-1.8-1.3-4.6-1.1-6.2.5Z"/><path d="M12 6.2v12.6"/></svg></div>
         <h3>书架与历史</h3>
         <p>收藏、追更、最近阅读一目了然，点开就回到上次那一页。</p>
-        <ul><li>收藏书架</li><li>阅读历史</li><li>断点续读</li></ul>
+        <ul><li>本地保存</li><li>JSON 导出</li><li>重复合并</li></ul>
       </article>
 
       <article class="feature reveal">
@@ -212,6 +212,582 @@
       <p>灰蓝与米色的柔和配色，卡片式布局，深色模式随系统切换。</p>
     </div>
     <!-- MOCKUPS:START -->
+    <div class="mockup-wrap reveal">
+<style>
+/* ===== 漫库官网 · 手机界面示意（片段，可整体内联进 index.html）=====
+   所有类名以 mk- 前缀；零 JS；零外部资源；深色用 .mk-stage.mk-dark 切换 */
+.mk-stage{
+  --mk-bg:#FBF8F4;
+  --mk-card:#FFFFFF;
+  --mk-soft:#F1EBE3;
+  --mk-text:#242B33;
+  --mk-sub:#8A94A0;
+  --mk-line:rgba(107,127,149,.16);
+  --mk-primary:#6B7F95;
+  --mk-icon:#788AA0;
+  --mk-beige:#ECD7C4;
+  --mk-grad:linear-gradient(135deg,#8397AC,#626F84);
+  --mk-shadow:0 14px 30px rgba(60,72,86,.18),0 2px 6px rgba(60,72,86,.08);
+  --mk-ink:#1B2129;
+  font-family:system-ui,"Noto Sans SC",sans-serif;
+  color:var(--mk-text);
+  line-height:1.2;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:18px;
+  padding:6px 0 4px;
+  max-width:100%;
+  -webkit-font-smoothing:antialiased;
+}
+.mk-stage.mk-dark{
+  --mk-bg:#14181C;
+  --mk-card:#1C2228;
+  --mk-soft:#232A31;
+  --mk-text:#E7EBF0;
+  --mk-sub:#8B96A3;
+  --mk-line:rgba(255,255,255,.08);
+  --mk-primary:#8FA3BA;
+  --mk-icon:#93A2B4;
+  --mk-shadow:0 14px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35);
+  --mk-ink:#080B0E;
+}
+.mk-stage *{box-sizing:border-box;margin:0;padding:0}
+.mk-stage svg{display:block;flex:0 0 auto}
+
+/* ---------- 手机外框 ---------- */
+.mk-phone{
+  position:relative;
+  width:250px;height:520px;flex:0 0 250px;
+  border-radius:32px;
+  background:var(--mk-bg);
+  box-shadow:var(--mk-shadow),inset 0 0 0 1px var(--mk-line);
+  overflow:hidden;
+  isolation:isolate;
+}
+.mk-screen{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  background:var(--mk-bg);color:var(--mk-text);
+}
+.mk-notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:72px;height:15px;z-index:6;
+  background:var(--mk-ink);
+  border-radius:0 0 10px 10px;
+}
+.mk-status{
+  flex:0 0 26px;height:26px;position:relative;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 13px;
+  font-size:9px;font-weight:600;letter-spacing:.2px;
+  font-variant-numeric:tabular-nums;
+}
+.mk-status-ic{display:flex;align-items:center;height:11px;opacity:.9}
+.mk-body{flex:1 1 auto;min-height:0;overflow:hidden;padding:0 12px;display:flex;flex-direction:column}
+
+/* ---------- 底部导航 ---------- */
+.mk-nav{
+  flex:0 0 46px;height:46px;display:flex;
+  border-top:1px solid var(--mk-line);
+  background:var(--mk-card);
+}
+.mk-nav-i{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:7.5px;color:var(--mk-sub);
+  text-decoration:none;
+}
+.mk-nav-i.is-on{color:var(--mk-primary);font-weight:600}
+.mk-nav-i.is-on svg{stroke-width:2.1}
+
+/* ---------- 通用 ---------- */
+.mk-head{display:flex;align-items:center;justify-content:space-between;height:30px;flex:0 0 30px}
+.mk-title{font-size:15px;font-weight:800;letter-spacing:.4px;display:flex;align-items:baseline;gap:4px}
+.mk-title span{font-size:5.5px;font-weight:600;letter-spacing:1.6px;color:var(--mk-sub)}
+.mk-avatar{width:20px;height:20px;border-radius:50%;background:var(--mk-grad);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.mk-search{
+  flex:0 0 26px;height:26px;display:flex;align-items:center;gap:6px;
+  padding:0 10px;border-radius:999px;
+  background:var(--mk-soft);color:var(--mk-sub);
+  font-size:8.5px;
+  box-shadow:inset 0 0 0 1px var(--mk-line);
+}
+.mk-search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-sec{display:flex;align-items:flex-end;justify-content:space-between;flex:0 0 auto;margin:9px 0 6px}
+.mk-sec-t{font-size:10.5px;font-weight:700;letter-spacing:.2px}
+.mk-sec-t i{display:inline-block;width:3px;height:9px;border-radius:2px;background:var(--mk-grad);margin-right:5px;vertical-align:-1px}
+.mk-more{font-size:7.5px;color:var(--mk-sub);white-space:nowrap}
+.mk-ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 封面（纯 CSS 渐变 + 书名）---------- */
+.mk-cover{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:7px;border-radius:10px;
+  color:#FDFBF7;text-align:left;
+  box-shadow:0 4px 10px rgba(52,64,78,.16),inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.mk-cover::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 76% 16%,rgba(255,255,255,.32),transparent 58%),
+    radial-gradient(circle at 18% 88%,rgba(255,255,255,.16),transparent 55%);
+}
+.mk-cover::after{
+  content:"";position:absolute;left:-26%;top:-34%;
+  width:96%;height:74%;border-radius:50%;
+  background:rgba(255,255,255,.1);transform:rotate(-18deg);
+}
+.mk-cover b{position:relative;z-index:1;font-size:10px;font-weight:700;line-height:1.28;text-shadow:0 1px 4px rgba(0,0,0,.32);overflow-wrap:anywhere}
+.mk-cover small{position:relative;z-index:1;margin-bottom:auto;font-size:5.5px;letter-spacing:1.5px;opacity:.78}
+.mk-c1{background:linear-gradient(155deg,#8397AC,#566578)}
+.mk-c2{background:linear-gradient(155deg,#E3CBB4,#BB9C81)}
+.mk-c3{background:linear-gradient(155deg,#93A5B8,#6A7A8E)}
+.mk-c4{background:linear-gradient(155deg,#C9D3DC,#8695A6)}
+.mk-c5{background:linear-gradient(155deg,#8E9AA7,#4F5B6B)}
+.mk-c6{background:linear-gradient(155deg,#DCC8B5,#9C8674)}
+
+/* ---------- 首页 · 今日推荐横滑 ---------- */
+.mk-hrow{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:0 0 auto}
+.mk-hrow::-webkit-scrollbar{display:none}
+.mk-hcard{flex:0 0 68px;width:68px}
+.mk-hcard .mk-cover{height:100px}
+.mk-hcard p{margin-top:5px;font-size:8px;font-weight:600;line-height:1.3}
+
+/* ---------- 榜单行 ---------- */
+.mk-row{display:flex;align-items:center;gap:8px;flex:0 0 46px;height:46px}
+.mk-rank{width:13px;flex:0 0 13px;font-size:11px;font-weight:800;color:#A6B1BE;text-align:center;font-variant-numeric:tabular-nums}
+.mk-rank.r1{color:#C08A4E}
+.mk-rank.r2{color:#8E9CA9}
+.mk-rank.r3{color:#B08A6E}
+.mk-thumb{flex:0 0 30px;width:30px;height:40px;border-radius:6px}
+.mk-row-main{flex:1 1 auto;min-width:0}
+.mk-row-t{font-size:9.5px;font-weight:600}
+.mk-row-s{font-size:7.5px;color:var(--mk-sub);margin-top:3px}
+.mk-tag{flex:0 0 auto;font-size:7px;color:var(--mk-primary);background:var(--mk-soft);padding:2px 6px;border-radius:999px;white-space:nowrap}
+
+/* ---------- 继续阅读 ---------- */
+.mk-continue{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 8px;border-radius:10px;background:var(--mk-card);
+  box-shadow:inset 0 0 0 1px var(--mk-line);
+}
+.mk-continue .mk-thumb{flex:0 0 26px;width:26px;height:32px}
+.mk-bar{height:3px;border-radius:999px;background:var(--mk-soft);margin-top:5px;overflow:hidden}
+.mk-bar i{display:block;height:100%;width:62%;border-radius:999px;background:var(--mk-grad)}
+
+/* ---------- 发现 ---------- */
+.mk-pills{display:flex;flex-wrap:wrap;gap:6px;flex:0 0 auto;margin-top:6px}
+.mk-pill{
+  font-size:8px;padding:4px 9px;border-radius:999px;white-space:nowrap;
+  background:var(--mk-card);color:var(--mk-sub);
+  box-shadow:inset 0 0 0 1px var(--mk-line);
+}
+.mk-pill.is-on{background:var(--mk-grad);color:#FDFBF7;font-weight:600;box-shadow:none}
+.mk-card{background:var(--mk-card);border-radius:12px;padding:9px 10px;box-shadow:inset 0 0 0 1px var(--mk-line)}
+.mk-rank-line{display:flex;align-items:center;gap:7px;height:28px}
+.mk-rank-line .mk-rank{width:12px;flex:0 0 12px;font-size:10px}
+.mk-rank-line b{flex:1 1 auto;min-width:0;font-size:8.5px;font-weight:600}
+.mk-hot{font-size:7px;color:var(--mk-sub);white-space:nowrap}
+.mk-hot.up{color:#B5814F}
+.mk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 auto}
+.mk-grid2 .mk-cover{height:84px;border-radius:9px}
+.mk-grid2 .mk-cover b{font-size:9px}
+.mk-news{display:flex;align-items:center;gap:8px;flex:0 0 46px;height:46px}
+.mk-news .mk-thumb{flex:0 0 40px;width:40px;height:40px;border-radius:8px}
+.mk-news-t{font-size:8.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mk-news-m{font-size:7px;color:var(--mk-sub);margin-top:2px}
+
+/* ---------- 阅读器 ---------- */
+.mk-phone.mk-reader{
+  --mk-bg:#0E1116;--mk-card:#14181E;--mk-soft:#1D2329;
+  --mk-text:#EDEFF2;--mk-sub:#8A94A0;
+  --mk-line:rgba(255,255,255,.07);
+  --mk-primary:#D8C3AC;--mk-icon:#9AA6B4;
+}
+.mk-rtop{flex:0 0 32px;height:32px;display:flex;align-items:center;gap:7px;padding:0 10px}
+.mk-rtop .mk-ell{flex:1 1 auto;min-width:0;font-size:9px;font-weight:600}
+.mk-toggle{display:flex;flex:0 0 auto;background:rgba(255,255,255,.1);border-radius:999px;padding:2px;gap:2px}
+.mk-toggle span{font-size:7px;line-height:1;padding:3px 6px;border-radius:999px;color:#A8B2BF;white-space:nowrap}
+.mk-toggle span.is-on{background:var(--mk-beige);color:#3A3128;font-weight:700}
+.mk-strip{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:3px;overflow:hidden;background:#080B0F}
+.mk-panel{position:relative;flex:0 0 auto;overflow:hidden;color:#EFEAE2}
+.mk-panel::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 72% 22%,rgba(236,215,196,.22),transparent 52%),
+    radial-gradient(circle at 24% 82%,rgba(131,151,172,.28),transparent 58%);
+}
+.mk-panel::after{
+  content:"";position:absolute;left:50%;bottom:-18%;transform:translateX(-50%);
+  width:88%;height:62%;border-radius:50% 50% 0 0;
+  background:rgba(10,14,18,.5);filter:blur(1px);
+}
+.mk-p1{height:140px;background:linear-gradient(168deg,#3A4653,#232B34)}
+.mk-p2{height:160px;background:linear-gradient(168deg,#2C3540,#171C22)}
+.mk-p3{height:180px;background:linear-gradient(168deg,#44505E,#262E37)}
+.mk-bubble{
+  position:absolute;z-index:2;
+  max-width:118px;
+  background:#F6F1E8;color:#232A32;
+  font-size:8px;line-height:1.45;
+  padding:6px 8px;border-radius:10px;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.mk-bubble.b1{top:18px;left:12px;border-bottom-left-radius:3px}
+.mk-bubble.b2{top:26px;right:12px;border-bottom-right-radius:3px}
+.mk-sfx{
+  position:absolute;z-index:2;left:12px;bottom:14px;
+  font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1;
+  color:rgba(246,241,232,.9);
+  text-shadow:2px 3px 0 rgba(0,0,0,.35);
+  transform:rotate(-6deg);
+}
+.mk-caption{
+  position:absolute;z-index:2;right:12px;bottom:12px;
+  font-size:6.5px;letter-spacing:2px;color:rgba(236,215,196,.75);
+}
+.mk-page{
+  position:absolute;z-index:3;top:8px;right:8px;
+  font-size:7px;font-weight:600;letter-spacing:.4px;
+  padding:3px 7px;border-radius:999px;
+  background:rgba(12,16,20,.72);color:#F2EFEA;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+  backdrop-filter:blur(4px);
+  font-variant-numeric:tabular-nums;
+}
+.mk-prog{flex:0 0 30px;height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#0E1116}
+.mk-prog em{font-style:normal;font-size:7.5px;color:var(--mk-sub);white-space:nowrap}
+.mk-prog .mk-bar{flex:1 1 auto;margin:0;background:rgba(255,255,255,.12)}
+.mk-prog .mk-bar i{width:62%;background:linear-gradient(90deg,#C7AE94,#8397AC)}
+.mk-prog b{font-size:7.5px;font-weight:600;color:#CBB49B;font-variant-numeric:tabular-nums}
+
+/* ---------- 响应式 ---------- */
+/* 三台手机并排约 786px：不足时整行可横向滑动，不撑破页面 */
+@media (max-width:800px){
+  .mk-stage{
+    justify-content:flex-start;
+    overflow-x:auto;overflow-y:hidden;
+    padding:6px 14px 16px;
+    gap:14px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mk-stage::-webkit-scrollbar{display:none}
+  .mk-phone{scroll-snap-align:center}
+}
+@media (max-width:760px){
+  .mk-stage{scroll-snap-type:x mandatory}
+}
+</style>
+<div class="mk-stage" role="img" aria-label="漫库 App 界面示意：首页、发现、阅读器三屏">
+
+  <!-- ============ 1. 首页 ============ -->
+  <div class="mk-phone">
+    <div class="mk-notch" aria-hidden="true"></div>
+    <div class="mk-screen">
+      <div class="mk-status" aria-hidden="true">
+        <span>9:41</span>
+        <svg class="mk-status-ic" width="40" height="11" viewBox="0 0 40 11" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="6.5" width="2.4" height="4" rx=".8"/>
+          <rect x="3.6" y="4.8" width="2.4" height="5.7" rx=".8"/>
+          <rect x="7.2" y="3" width="2.4" height="7.5" rx=".8"/>
+          <rect x="10.8" y="1.4" width="2.4" height="9.1" rx=".8"/>
+          <path d="M17.4 4.1a6.4 6.4 0 0 1 7.6 0l-.9 1.1a4.9 4.9 0 0 0-5.8 0Z"/>
+          <path d="M18.6 6.2a4.3 4.3 0 0 1 5.2 0l-.9 1.1a2.8 2.8 0 0 0-3.4 0Z"/>
+          <circle cx="21.2" cy="8.7" r="1.1"/>
+          <rect x="28.6" y="2.4" width="9.4" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>
+          <rect x="29.8" y="3.7" width="5.6" height="4" rx="1.1"/>
+          <rect x="38.3" y="4.4" width="1.3" height="2.6" rx=".6"/>
+        </svg>
+      </div>
+
+      <div class="mk-body">
+        <div class="mk-head">
+          <p class="mk-title">漫库<span>MANKU</span></p>
+          <div class="mk-avatar" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-search" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+          <span>搜索漫画、作者或标签</span>
+        </div>
+
+        <div class="mk-sec">
+          <p class="mk-sec-t"><i></i>今日推荐</p>
+          <span class="mk-more">全部 12 部 ›</span>
+        </div>
+
+        <div class="mk-hrow" aria-hidden="true">
+          <div class="mk-hcard">
+            <div class="mk-cover mk-c1"><small>MANKU</small><b>山海食堂</b></div>
+            <p class="mk-ell">山海食堂</p>
+          </div>
+          <div class="mk-hcard">
+            <div class="mk-cover mk-c2"><small>MANKU</small><b>春日便当</b></div>
+            <p class="mk-ell">春日便当</p>
+          </div>
+          <div class="mk-hcard">
+            <div class="mk-cover mk-c3"><small>MANKU</small><b>雨夜信号</b></div>
+            <p class="mk-ell">雨夜信号</p>
+          </div>
+          <div class="mk-hcard">
+            <div class="mk-cover mk-c5"><small>MANKU</small><b>第七号避难所</b></div>
+            <p class="mk-ell">第七号避难所</p>
+          </div>
+        </div>
+
+        <div class="mk-sec">
+          <p class="mk-sec-t"><i></i>本周榜单</p>
+          <span class="mk-more">更新于今天 ›</span>
+        </div>
+
+        <div class="mk-row">
+          <span class="mk-rank r1">1</span>
+          <div class="mk-thumb mk-c1" aria-hidden="true"></div>
+          <div class="mk-row-main">
+            <p class="mk-row-t mk-ell">深海图书馆</p>
+            <p class="mk-row-s mk-ell">悬疑 · 更新至 128 话</p>
+          </div>
+          <span class="mk-tag">追更</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-rank r2">2</span>
+          <div class="mk-thumb mk-c2" aria-hidden="true"></div>
+          <div class="mk-row-main">
+            <p class="mk-row-t mk-ell">春日便当</p>
+            <p class="mk-row-s mk-ell">日常 · 更新至 96 话</p>
+          </div>
+          <span class="mk-tag">治愈</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-rank r3">3</span>
+          <div class="mk-thumb mk-c3" aria-hidden="true"></div>
+          <div class="mk-row-main">
+            <p class="mk-row-t mk-ell">剑与盐</p>
+            <p class="mk-row-s mk-ell">热血 · 更新至 210 话</p>
+          </div>
+          <span class="mk-tag">连载</span>
+        </div>
+
+        <div class="mk-sec">
+          <p class="mk-sec-t"><i></i>继续阅读</p>
+        </div>
+        <div class="mk-continue">
+          <div class="mk-thumb mk-c1" aria-hidden="true"></div>
+          <div class="mk-row-main">
+            <p class="mk-row-t mk-ell">山海食堂 · 第 23 话</p>
+            <div class="mk-bar" aria-hidden="true"><i></i></div>
+          </div>
+          <span class="mk-hot">62%</span>
+        </div>
+      </div>
+
+      <nav class="mk-nav" aria-label="主导航">
+        <span class="mk-nav-i is-on">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.6 12 3.4l9 7.2V20a1.4 1.4 0 0 1-1.4 1.4H15v-6.2H9v6.2H4.4A1.4 1.4 0 0 1 3 20Z"/></svg>
+          <span>首页</span>
+        </span>
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8Z"/></svg>
+          <span>发现</span>
+        </span>
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4.5h5.2A2.8 2.8 0 0 1 12 7.3v13a2.3 2.3 0 0 0-2.3-2.3H4Z"/><path d="M20 4.5h-5.2A2.8 2.8 0 0 0 12 7.3v13a2.3 2.3 0 0 1 2.3-2.3H20Z"/></svg>
+          <span>书架</span>
+        </span>
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6a7.6 7.6 0 0 1 15.2 0"/></svg>
+          <span>我的</span>
+        </span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ 2. 发现 ============ -->
+  <div class="mk-phone">
+    <div class="mk-notch" aria-hidden="true"></div>
+    <div class="mk-screen">
+      <div class="mk-status" aria-hidden="true">
+        <span>9:41</span>
+        <svg class="mk-status-ic" width="40" height="11" viewBox="0 0 40 11" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="6.5" width="2.4" height="4" rx=".8"/>
+          <rect x="3.6" y="4.8" width="2.4" height="5.7" rx=".8"/>
+          <rect x="7.2" y="3" width="2.4" height="7.5" rx=".8"/>
+          <rect x="10.8" y="1.4" width="2.4" height="9.1" rx=".8"/>
+          <path d="M17.4 4.1a6.4 6.4 0 0 1 7.6 0l-.9 1.1a4.9 4.9 0 0 0-5.8 0Z"/>
+          <path d="M18.6 6.2a4.3 4.3 0 0 1 5.2 0l-.9 1.1a2.8 2.8 0 0 0-3.4 0Z"/>
+          <circle cx="21.2" cy="8.7" r="1.1"/>
+          <rect x="28.6" y="2.4" width="9.4" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>
+          <rect x="29.8" y="3.7" width="5.6" height="4" rx="1.1"/>
+          <rect x="38.3" y="4.4" width="1.3" height="2.6" rx=".6"/>
+        </svg>
+      </div>
+
+      <div class="mk-body">
+        <div class="mk-head">
+          <p class="mk-title">发现</p>
+          <span class="mk-more">全部类别 ›</span>
+        </div>
+
+        <div class="mk-pills" aria-hidden="true">
+          <span class="mk-pill is-on">全部</span>
+          <span class="mk-pill">热血</span>
+          <span class="mk-pill">恋爱</span>
+          <span class="mk-pill">悬疑</span>
+          <span class="mk-pill">日常</span>
+          <span class="mk-pill">奇幻</span>
+          <span class="mk-pill">都市</span>
+          <span class="mk-pill">治愈</span>
+          <span class="mk-pill">竞技</span>
+        </div>
+
+        <div class="mk-sec">
+          <p class="mk-sec-t"><i></i>本周热搜</p>
+          <span class="mk-more">实时 ›</span>
+        </div>
+
+        <div class="mk-card">
+          <div class="mk-rank-line">
+            <span class="mk-rank r1">1</span>
+            <b class="mk-ell">深海图书馆</b>
+            <span class="mk-hot up">↑ 12.4%</span>
+          </div>
+          <div class="mk-rank-line">
+            <span class="mk-rank r2">2</span>
+            <b class="mk-ell">春日便当</b>
+            <span class="mk-hot up">↑ 8.1%</span>
+          </div>
+          <div class="mk-rank-line">
+            <span class="mk-rank r3">3</span>
+            <b class="mk-ell">剑与盐</b>
+            <span class="mk-hot">— 0.3%</span>
+          </div>
+        </div>
+
+        <div class="mk-sec">
+          <p class="mk-sec-t"><i></i>编辑推荐</p>
+        </div>
+        <div class="mk-grid2" aria-hidden="true">
+          <div class="mk-cover mk-c4"><small>NEW</small><b>雾中灯塔</b></div>
+          <div class="mk-cover mk-c6"><small>NEW</small><b>无名便利店</b></div>
+        </div>
+
+        <div class="mk-sec">
+          <p class="mk-sec-t"><i></i>资讯</p>
+          <span class="mk-more">更多 ›</span>
+        </div>
+        <div class="mk-news">
+          <div class="mk-thumb mk-c3" aria-hidden="true"></div>
+          <div class="mk-row-main">
+            <p class="mk-news-t">1.2 版本更新：条漫阅读器支持手势缩放</p>
+            <p class="mk-news-m">2 小时前 · 更新公告</p>
+          </div>
+        </div>
+        <div class="mk-news">
+          <div class="mk-thumb mk-c5" aria-hidden="true"></div>
+          <div class="mk-row-main">
+            <p class="mk-news-t">本月新作《雾中灯塔》正式上线</p>
+            <p class="mk-news-m">昨天 · 新作上架</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mk-nav" aria-label="主导航">
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.6 12 3.4l9 7.2V20a1.4 1.4 0 0 1-1.4 1.4H15v-6.2H9v6.2H4.4A1.4 1.4 0 0 1 3 20Z"/></svg>
+          <span>首页</span>
+        </span>
+        <span class="mk-nav-i is-on">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8Z"/></svg>
+          <span>发现</span>
+        </span>
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4.5h5.2A2.8 2.8 0 0 1 12 7.3v13a2.3 2.3 0 0 0-2.3-2.3H4Z"/><path d="M20 4.5h-5.2A2.8 2.8 0 0 0 12 7.3v13a2.3 2.3 0 0 1 2.3-2.3H20Z"/></svg>
+          <span>书架</span>
+        </span>
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6a7.6 7.6 0 0 1 15.2 0"/></svg>
+          <span>我的</span>
+        </span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ 3. 阅读器（条漫）============ -->
+  <div class="mk-phone mk-reader">
+    <div class="mk-notch" aria-hidden="true"></div>
+    <div class="mk-screen">
+      <div class="mk-status" aria-hidden="true">
+        <span>9:41</span>
+        <svg class="mk-status-ic" width="40" height="11" viewBox="0 0 40 11" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="6.5" width="2.4" height="4" rx=".8"/>
+          <rect x="3.6" y="4.8" width="2.4" height="5.7" rx=".8"/>
+          <rect x="7.2" y="3" width="2.4" height="7.5" rx=".8"/>
+          <rect x="10.8" y="1.4" width="2.4" height="9.1" rx=".8"/>
+          <path d="M17.4 4.1a6.4 6.4 0 0 1 7.6 0l-.9 1.1a4.9 4.9 0 0 0-5.8 0Z"/>
+          <path d="M18.6 6.2a4.3 4.3 0 0 1 5.2 0l-.9 1.1a2.8 2.8 0 0 0-3.4 0Z"/>
+          <circle cx="21.2" cy="8.7" r="1.1"/>
+          <rect x="28.6" y="2.4" width="9.4" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>
+          <rect x="29.8" y="3.7" width="5.6" height="4" rx="1.1"/>
+          <rect x="38.3" y="4.4" width="1.3" height="2.6" rx=".6"/>
+        </svg>
+      </div>
+
+      <div class="mk-rtop">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        <p class="mk-ell">第 12 话 · 雨夜</p>
+        <div class="mk-toggle" aria-hidden="true">
+          <span class="is-on">条漫</span>
+          <span>翻页</span>
+        </div>
+      </div>
+
+      <div class="mk-strip">
+        <span class="mk-page">12 / 48</span>
+
+        <div class="mk-panel mk-p1" aria-hidden="true">
+          <p class="mk-bubble b1">雨还在下。<br>车没有来。</p>
+          <span class="mk-caption">CHAPTER 12</span>
+        </div>
+
+        <div class="mk-panel mk-p2" aria-hidden="true">
+          <span class="mk-sfx">哗——</span>
+        </div>
+
+        <div class="mk-panel mk-p3" aria-hidden="true">
+          <p class="mk-bubble b2">别回头。</p>
+        </div>
+      </div>
+
+      <div class="mk-prog">
+        <em>第 23 / 37 页</em>
+        <div class="mk-bar" aria-hidden="true"><i></i></div>
+        <b>62%</b>
+      </div>
+
+      <nav class="mk-nav" aria-label="主导航">
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.6 12 3.4l9 7.2V20a1.4 1.4 0 0 1-1.4 1.4H15v-6.2H9v6.2H4.4A1.4 1.4 0 0 1 3 20Z"/></svg>
+          <span>首页</span>
+        </span>
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8Z"/></svg>
+          <span>发现</span>
+        </span>
+        <span class="mk-nav-i is-on">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4.5h5.2A2.8 2.8 0 0 1 12 7.3v13a2.3 2.3 0 0 0-2.3-2.3H4Z"/><path d="M20 4.5h-5.2A2.8 2.8 0 0 0 12 7.3v13a2.3 2.3 0 0 1 2.3-2.3H20Z"/></svg>
+          <span>书架</span>
+        </span>
+        <span class="mk-nav-i">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6a7.6 7.6 0 0 1 15.2 0"/></svg>
+          <span>我的</span>
+        </span>
+      </nav>
+    </div>
+  </div>
+
+</div>
+    </div>
     <!-- MOCKUPS:END -->
     <p class="shots-note reveal">界面示意，实际以安装版本为准。</p>
   </section>
@@ -264,7 +840,7 @@
         <p class="release-sum">阅读手感与稳定性的一轮集中打磨。</p>
         <ul>
           <li>远程配置闸门：维护停服、更新提示与公告</li>
-          <li>双击缩放不跑位，条漫长图拼接更稳</li>
+          <li>双指缩放不跑位，条漫长图拼接更稳</li>
           <li>多线路并行测速，进详情自动选最快线路</li>
           <li>离线缓存进度显示真实进度</li>
         </ul>
@@ -346,7 +922,7 @@
       <img src="assets/logo-96.png" alt="" width="40" height="40">
       <div>
         <div class="footer-name">漫库</div>
-        <div class="footer-slogan">把漫画放进口袋，打开就能读。</div>
+        <div class="footer-slogan">每天都有新故事。</div>
       </div>
     </div>
     <nav class="footer-links" aria-label="页脚导航">

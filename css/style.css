@@ -472,3 +472,7 @@ html[data-theme="dark"] .faq .answer a { color: #B7CBDA; }
   .btn { width: 100%; }
   .facts { justify-content: space-between; }
 }
+
+/* 界面示意 */
+.mockup-wrap { margin: 42px 0 0; }
+.mockup-wrap .mk-stage { padding-bottom: 8px; }

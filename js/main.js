@@ -10,6 +10,8 @@
     root.setAttribute('data-theme', theme);
     var btn = document.getElementById('themeBtn');
     if (btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
+    var stage = document.querySelector('.mk-stage');
+    if (stage) stage.classList.toggle('mk-dark', theme === 'dark');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#14181C' : '#FBF8F4');
     if (persist) {
