@@ -502,6 +502,7 @@ html[data-theme="dark"] .faq .answer a { color: #B7CBDA; }
   width: auto;
   max-width: none;
 }
+@media (min-width: 900px) { .shots-strip { justify-content: safe center; } }
 @media (max-width: 800px) { .shots-strip { justify-content: flex-start; } }
 @media (max-width: 520px) {
   .shot { height: clamp(360px, 66vh, 520px); border-radius: 22px; }
