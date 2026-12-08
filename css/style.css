@@ -507,3 +507,11 @@ html[data-theme="dark"] .faq .answer a { color: #B7CBDA; }
 @media (max-width: 520px) {
   .shot { height: clamp(360px, 66vh, 520px); border-radius: 22px; }
 }
+
+/* 下载区块 */
+.dl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.dl-actions .btn { padding: 11px 18px; font-size: 14px; }
+.dl-note {
+  margin-top: 20px; font-size: 13px; line-height: 1.7; color: var(--muted);
+}
+.dl-note a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }

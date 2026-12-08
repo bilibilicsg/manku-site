@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://bilibilicsg.github.io/manku-site/">
 <link rel="icon" href="assets/logo-96.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo-192.png">
-<link rel="stylesheet" href="css/style.css?v=20261208c">
+<link rel="stylesheet" href="css/style.css?v=20261208d">
 <script>
   // 首屏前应用主题，避免闪白
   (function () {
@@ -55,6 +55,7 @@
     </a>
 
     <nav class="nav-links" aria-label="主导航">
+      <a href="#download">下载</a>
       <a href="#features">功能</a>
       <a href="#shots">界面</a>
       <a href="#changelog">更新</a>
@@ -88,15 +89,15 @@
         </p>
 
         <div class="cta">
-          <button class="btn btn-primary" type="button" disabled aria-disabled="true">
+          <a class="btn btn-primary" href="https://github.com/bilibilicsg/manku-reader/releases/download/v0.9.0/manku-reader-0.9.0.apk">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.2m0 0 4.2-4.2M12 14.7 7.8 10.5M4.5 17.5v1.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.2"/></svg>
-            安装包即将开放
-          </button>
+            下载阅读器版 APK
+          </a>
           <a class="btn btn-ghost" href="#changelog">查看更新日志</a>
         </div>
         <p class="fineprint">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 8.2v4.6M12 15.8v.2"/></svg>
-          当前为内测阶段，安装包暂未公开。关注本站，开放下载时会第一时间通知。
+          阅读器版（开源）已可下载 · 51 MB；内置版安装包内测中，开放后在本页公布。
         </p>
 
         <ul class="facts">
@@ -247,6 +248,40 @@
   </section>
 
   <!-- Changelog -->
+  <!-- Download -->
+  <section class="section" id="download">
+    <div class="section-head reveal">
+      <span class="eyebrow">下载</span>
+      <h2>选一个版本，<br class="only-mobile">装上就能读。</h2>
+      <p>阅读器版已经发布，可以直接下载安装；内置版安装包还在内测。</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature reveal">
+        <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.2A1.7 1.7 0 0 1 6.2 3.5h5.1v15.4H6.2a1.7 1.7 0 0 0-1.7 1.7Z"/><path d="M19.5 5.2a1.7 1.7 0 0 0-1.7-1.7h-5.1v15.4h5.1a1.7 1.7 0 0 1 1.7 1.7Z"/></svg></div>
+        <h3>阅读器版</h3>
+        <p>开源发布，随仓库同步更新，支持自行管理书源，适合想自己配源的人。</p>
+        <ul><li>v0.9.0</li><li>51 MB</li><li>开源</li></ul>
+        <div class="dl-actions">
+          <a class="btn btn-primary" href="https://github.com/bilibilicsg/manku-reader/releases/download/v0.9.0/manku-reader-0.9.0.apk">直接下载 APK</a>
+          <a class="btn btn-ghost" href="https://github.com/bilibilicsg/manku-reader" target="_blank" rel="noopener">开源仓库</a>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="f-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 4.4 7.5v9L12 20.4l7.6-3.9v-9Z"/><path d="M12 12v8.4M4.4 7.5 12 12l7.6-4.5"/></svg></div>
+        <h3>内置版</h3>
+        <p>漫画源内置在 App 里，装上就能搜、就能看，不用找源、不用导配置。</p>
+        <ul><li>v0.9.0</li><li>0 配置</li><li>内测中</li></ul>
+        <div class="dl-actions">
+          <button class="btn btn-primary" type="button" disabled aria-disabled="true">安装包即将开放</button>
+        </div>
+      </article>
+    </div>
+
+    <p class="dl-note reveal">下载走 GitHub Releases，点开即开始下载（约 51 MB）。若网络不稳，可到 <a href="https://github.com/bilibilicsg/manku-reader/releases" target="_blank" rel="noopener">Releases 页面</a> 手动选择文件。</p>
+  </section>
+
   <section class="section" id="changelog">
     <div class="section-head reveal">
       <span class="eyebrow">更新日志</span>
@@ -380,6 +415,7 @@
       </div>
     </div>
     <nav class="footer-links" aria-label="页脚导航">
+      <a href="#download">下载</a>
       <a href="#features">功能</a>
       <a href="#shots">界面</a>
       <a href="#changelog">更新</a>
@@ -389,6 +425,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261208c" defer></script>
+<script src="js/main.js?v=20261208d" defer></script>
 </body>
 </html>
